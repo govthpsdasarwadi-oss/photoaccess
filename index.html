@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find your photos – Aarav & Meera’s Wedding</title>
+<meta name="claude:search" content="A guest-facing wedding photo page. Guests scan a QR code, take a selfie and see only the photos they appear in, updated live during the event. Looks like an elegant photographer gallery. Similar to Pic-Time or Fotoowl face search. Currently a demo with sample tiles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F2F3F0;--surface:#FFFFFF;--ink:#18211F;--mute:#5E6B67;--line:#D5DAD5;--accent:#5A2A47;--accent-ink:#FFFFFF;
+--serif:"Bodoni Moda","Didot","Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--surface:#1B2320;--ink:#ECEFEA;--mute:#9AA6A1;--line:#2C3733;--accent:#D9A9C4;--accent-ink:#1A0E15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121816;--surface:#1B2320;--ink:#ECEFEA;--mute:#9AA6A1;--line:#2C3733;--accent:#D9A9C4;--accent-ink:#1A0E15;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:720px;margin:0 auto;padding:28px 22px 64px}
+.studio{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:14px;color:var(--mute)}
+.studio b{font:italic 400 20px var(--serif);color:var(--ink)}
+h1{font:400 clamp(44px,12vw,76px)/1.02 var(--serif);letter-spacing:-.01em;margin:44px 0 6px}
+h1 span{display:block;font-style:italic;font-size:.55em;color:var(--accent);margin:4px 0}
+.when{color:var(--mute);margin:0 0 28px}
+.live{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2E9E6B;animation:p 1.8s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.lead{font-size:19px;max-width:34ch;margin:0 0 24px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:4px;font-size:14px;color:var(--mute);margin-bottom:20px}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+button,.btn{font:500 16px var(--sans);background:var(--accent);color:var(--accent-ink);border:0;border-radius:4px;padding:15px 26px;cursor:pointer;min-height:48px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.screen{display:none}.screen.on{display:block}
+.cam{position:relative;width:min(100%,360px);aspect-ratio:3/4;margin:8px auto 22px;background:#0d1210;border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.oval{position:absolute;inset:12% 16%;border:2px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+.cam p{position:relative;color:#cfd8d4;font-size:14px;text-align:center;padding:0 24px}
+.tips{color:var(--mute);font-size:14px;text-align:center;margin:0 0 18px}
+.center{text-align:center}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:28px auto;max-width:320px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px}
+.head h2{font:400 34px/1.1 var(--serif);margin:0}
+.head small{color:var(--mute)}
+.grid{columns:2 150px;column-gap:10px}
+.tile{display:block;width:100%;margin:0 0 10px;border:0;padding:0;border-radius:3px;position:relative;overflow:hidden;break-inside:avoid;cursor:pointer;min-height:0}
+.tile span{position:absolute;left:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.42);padding:2px 7px;border-radius:2px}
+.tile.new{box-shadow:0 0 0 3px var(--accent)}
+.lb{position:fixed;inset:0;background:rgba(10,14,12,.94);display:none;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+.lb.on{display:flex}
+.lb .ph{width:min(86vw,520px);max-height:62vh;border-radius:3px}
+.lb button.ghost{color:#fff;border-color:#4b5753}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:4px;font-size:14px;display:none;z-index:40;max-width:90vw;text-align:center}
+.toast.on{display:block}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div class="studio"><b>Your Studio Name</b><span>Wedding photography</span></div>
+
+<!-- 1. Welcome -->
+<section class="screen on" id="s1">
+  <h1>Aarav<span>and</span>Meera</h1>
+  <p class="when">Wedding celebration, 20 December 2026</p>
+  <p class="live"><i class="dot"></i><span><b id="count">0</b> photos uploaded so far, and more arriving live</span></p>
+  <p class="lead">Take a selfie and we’ll show you the photos you’re in.</p>
+  <label class="consent"><input type="checkbox" id="ok"><span>I agree to use my selfie only to find my photos. It is deleted as soon as the search ends and is never shared.</span></label>
+  <button id="start" disabled>Find my photos</button>
+</section>
+
+<!-- 2. Selfie -->
+<section class="screen" id="s2">
+  <div class="head"><h2>Take a selfie</h2></div>
+  <div class="cam" id="cam"><p id="camMsg">Starting camera…</p><div class="oval"></div></div>
+  <p class="tips">Face the light, remove sunglasses, keep your whole face inside the oval.</p>
+  <div class="row" style="justify-content:center">
+    <button id="snap">Take selfie</button>
+    <label class="btn ghost" style="border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-grid;place-items:center">Upload a photo<input type="file" id="file" accept="image/*" capture="user" hidden></label>
+  </div>
+</section>
+
+<!-- 3. Searching -->
+<section class="screen center" id="s3">
+  <div class="head" style="justify-content:center"><h2>Finding your photos</h2></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p class="tips" id="stat">Comparing your face with the gallery…</p>
+</section>
+
+<!-- 4. Results -->
+<section class="screen" id="s4">
+  <div class="head"><h2>Your photos</h2><small id="found"></small></div>
+  <div class="row" style="margin-bottom:18px">
+    <button id="all">Download all (ZIP)</button>
+    <button class="ghost" id="again">Search again</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<p class="foot">Photos are watermarked previews. Full-resolution files download from this page. Photographed by Your Studio Name.</p>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="ph" id="lbph"></div>
+  <div class="row"><button id="dl">Download</button><button class="ghost" id="close">Close</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---- CONNECT YOUR BACKEND HERE ----
+   API_BASE = null runs the demo (sample tiles).
+   With a backend, set e.g. "https://api.yourstudio.com" and the page will:
+     GET  {API_BASE}/events/{event}/count        -> { count: 482 }
+     POST {API_BASE}/events/{event}/match        (multipart "selfie") -> { photos:[{id,preview,full,w,h}] }  */
+var CONFIG = { API_BASE: null, EVENT: "aarav-meera" };
+
+var $ = function(id){ return document.getElementById(id); };
+var stream = null, shown = 0, current = null;
+function show(n){ ["s1","s2","s3","s4"].forEach(function(s){ $(s).classList.toggle("on", s === n); }); window.scrollTo(0,0); }
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); setTimeout(function(){ e.classList.remove("on"); }, 3200); }
+
+/* live counter */
+var total = 412;
+function tickCount(){ total += Math.floor(Math.random()*4); $("count").textContent = total; }
+tickCount(); setInterval(tickCount, 4000);
+
+$("ok").addEventListener("change", function(){ $("start").disabled = !this.checked; });
+$("start").addEventListener("click", function(){ show("s2"); startCam(); });
+
+function startCam(){
+  var msg = $("camMsg");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ msg.textContent = "Camera not available. Use “Upload a photo”."; return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(s){
+    stream = s; var v = document.createElement("video"); v.id="vid"; v.autoplay = true; v.muted = true; v.playsInline = true; v.srcObject = s;
+    $("cam").insertBefore(v, $("cam").firstChild); msg.style.display = "none";
+  }).catch(function(){ msg.textContent = "Camera blocked. Allow camera access or use “Upload a photo”."; });
+}
+function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } var v=$("vid"); if(v) v.remove(); }
+
+$("snap").addEventListener("click", function(){
+  var v = $("vid"); if(!v){ toast("Camera is not ready. Try “Upload a photo”."); return; }
+  var c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v,0,0);
+  c.toBlob(function(b){ search(b); }, "image/jpeg", .9);
+});
+$("file").addEventListener("change", function(){ if(this.files[0]) search(this.files[0]); this.value = ""; });
+
+function search(selfie){
+  stopCam(); show("s3");
+  var p = 0, bar = $("prog");
+  var iv = setInterval(function(){ p = Math.min(p + 6 + Math.random()*8, 92); bar.style.width = p + "%"; }, 180);
+  var done = function(photos){ clearInterval(iv); bar.style.width = "100%"; selfie = null; /* selfie discarded */
+    setTimeout(function(){ render(photos); show("s4"); bar.style.width = "0"; }, 350); };
+  if(CONFIG.API_BASE){
+    var fd = new FormData(); fd.append("selfie", selfie);
+    fetch(CONFIG.API_BASE + "/events/" + CONFIG.EVENT + "/match", {method:"POST", body:fd})
+      .then(function(r){ return r.json(); }).then(function(d){ done(d.photos || []); })
+      .catch(function(){ clearInterval(iv); show("s2"); startCam(); toast("Search failed. Check your connection and try again."); });
+  } else { setTimeout(function(){ done(demoPhotos(14)); }, 2200); }
+}
+
+/* demo photos: colour tiles standing in for real images */
+function demoPhotos(n){
+  var hues = [330,200,160,30,260,12,190,300]; var out = [];
+  for(var i=0;i<n;i++){ var h = hues[i % hues.length], r = [1.5,1,1.25,0.8,1.4][i % 5];
+    out.push({id:"d"+i, w:300, h:Math.round(300*r), bg:"linear-gradient(150deg,hsl("+h+",38%,62%),hsl("+((h+40)%360)+",30%,34%))"}); }
+  return out;
+}
+function tileEl(p, cls){
+  var b = document.createElement("button"); b.className = "tile" + (cls ? " " + cls : ""); b.setAttribute("aria-label","Open photo");
+  b.style.aspectRatio = p.w + "/" + p.h;
+  if(p.preview){ var i = new Image(); i.src = p.preview; i.alt = "Wedding photo"; i.style.cssText="width:100%;height:100%;object-fit:cover;display:block"; b.appendChild(i); }
+  else { b.style.background = p.bg; b.innerHTML = "<span>Sample</span>"; }
+  b.addEventListener("click", function(){ openLb(p); });
+  return b;
+}
+function render(list){
+  var g = $("grid"); g.innerHTML = ""; shown = list.length;
+  list.forEach(function(p){ g.appendChild(tileEl(p)); });
+  $("found").textContent = shown + " photos of you";
+  if(!shown){ g.innerHTML = '<p class="tips">No matches yet. The photographer is still uploading, so try again in a few minutes.</p>'; }
+  else if(!CONFIG.API_BASE){ clearInterval(window.liveIv); window.liveIv = setInterval(function(){
+    var p = demoPhotos(1)[0]; p.id = "n" + Date.now(); g.insertBefore(tileEl(p,"new"), g.firstChild); shown++;
+    $("found").textContent = shown + " photos of you"; toast("A new photo of you was just added"); clearInterval(window.liveIv); }, 9000); }
+}
+function openLb(p){ current = p; var e = $("lbph"); e.style.aspectRatio = p.w + "/" + p.h; e.style.background = p.bg || "#000";
+  e.innerHTML = p.preview ? '<img alt="Wedding photo" src="' + p.preview + '" style="width:100%;height:100%;object-fit:contain">' : ""; $("lb").classList.add("on"); $("close").focus(); }
+$("close").addEventListener("click", function(){ $("lb").classList.remove("on"); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("lb").classList.remove("on"); });
+$("dl").addEventListener("click", function(){
+  if(current && current.full){ var a = document.createElement("a"); a.href = current.full; a.download = ""; a.click(); }
+  else toast("Demo mode. With your storage connected this saves the full-resolution photo.");
+});
+$("all").addEventListener("click", function(){ toast("Demo mode. With your backend this downloads all " + shown + " photos as one ZIP."); });
+$("again").addEventListener("click", function(){ clearInterval(window.liveIv); show("s2"); startCam(); });
+</script>
+</body>
+</html>
