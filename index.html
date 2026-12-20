@@ -8,41 +8,115 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F3F0;--surface:#fff;--ink:#18211F;--mute:#5E6B67;--line:#D5DAD5;--accent:#5A2A47;--accentInk:#fff;--serif:"Bodoni Moda",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
-:root[data-theme="dark"]{--bg:#121816;--surface:#1B2320;--ink:#ECEFEA;--mute:#9AA6A1;--line:#2C3733;--accent:#D9A9C4;--accentInk:#1A0E15;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh}
-main{max-width:1050px;margin:auto;padding:24px 20px 60px}
+:root{
+  --bg:#F2F3F0;--surface:#FFFFFF;--surface-2:#F8F9F7;--ink:#18211F;--mute:#5E6B67;
+  --line:#D5DAD5;--accent:#5A2A47;--accent-soft:rgba(90,42,71,.1);--accentInk:#FFFFFF;
+  --ok:#1F6F4A;--ok-soft:rgba(31,111,74,.12);--warn:#9A5B13;--danger:#A52D3B;
+  --serif:"Bodoni Moda",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
+  --shadow:0 10px 30px rgba(24,33,31,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#121816;--surface:#1B2320;--surface-2:#222C28;--ink:#ECEFEA;--mute:#9AA6A1;
+  --line:#2C3733;--accent:#D9A9C4;--accent-soft:rgba(217,169,196,.14);--accentInk:#1A0E15;
+  --ok:#42B883;--ok-soft:rgba(66,184,131,.15);--warn:#E5A94C;--danger:#E05A6A;
+  --shadow:0 14px 36px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh}
+main{max-width:1160px;margin:auto;padding:24px 20px 72px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
-.brand{font:italic 400 20px var(--serif);cursor:pointer;user-select:none;touch-action:manipulation}.muted{color:var(--mute)}button,.btn{font:600 14px var(--sans);background:var(--accent);color:var(--accentInk);border:0;border-radius:5px;padding:12px 18px;cursor:pointer;min-height:44px}
-button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.danger{background:#a52d3b;color:white}.ok{background:#1f6f4a;color:#fff}
-h1{font:400 clamp(42px,9vw,72px)/1.05 var(--serif);margin:42px 0 8px}h1 span{display:block;color:var(--accent);font-style:italic;font-size:.56em}
-h2{font:400 32px/1.15 var(--serif);margin:0}.intro{max-width:620px;font-size:18px;margin:16px 0 28px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}.stat{min-width:145px}.stat strong{display:block;font-size:25px}.stat small{color:var(--mute)}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:36px 0 16px;flex-wrap:wrap}
-.grid{columns:3 220px;column-gap:12px}.tile{display:block;break-inside:avoid;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.tileBtn{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer}.tile img{display:block;width:100%;height:auto}
-.tile .meta{padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.tile .caption{font-size:12px;color:var(--mute)}.tile .dlBtn{min-height:36px;padding:7px 12px;font-size:12px}
-.empty{border:1px dashed var(--line);padding:38px 18px;text-align:center;color:var(--mute);border-radius:8px}
+.brand{font:italic 400 20px var(--serif);cursor:pointer;user-select:none;touch-action:manipulation}
+.muted{color:var(--mute)}
+button,.btn{font:600 14px var(--sans);background:var(--accent);color:var(--accentInk);border:0;border-radius:8px;padding:11px 16px;cursor:pointer;min-height:42px;transition:transform .12s ease,opacity .15s ease,background .15s ease}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.danger{background:var(--danger);color:#fff}
+.ok{background:var(--ok);color:#fff}
+.sm{min-height:34px;padding:6px 11px;font-size:12px;border-radius:6px}
+
+h1{font:400 clamp(42px,9vw,72px)/1.04 var(--serif);margin:40px 0 8px}
+h1 span{display:block;color:var(--accent);font-style:italic;font-size:.56em}
+h2{font:400 clamp(26px,4vw,34px)/1.15 var(--serif);margin:0}
+h3{font:600 18px/1.25 var(--sans);margin:0}
+.intro{max-width:640px;font-size:18px;margin:14px 0 26px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:20px 0}
+.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:26px;letter-spacing:-.02em}
+.stat small{color:var(--mute);font-size:13px}
+.meter{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px;flex-wrap:wrap}
+.grid{columns:3 230px;column-gap:14px}
+.tile{display:block;break-inside:avoid;margin:0 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.tileBtn{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.tile img{display:block;width:100%;height:auto}
+.tile .meta{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tile .caption{font-size:12px;color:var(--mute)}
+.empty{border:1px dashed var(--line);padding:42px 20px;text-align:center;color:var(--mute);border-radius:12px;background:var(--surface)}
+
 .screen{display:none}.screen.on{display:block}
-input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:12px;width:100%;min-height:45px}
+input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;min-height:44px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
-.form{max-width:440px;margin:20px 0}.form button{margin-top:14px}
-.uploadBox{border:2px dashed var(--line);border-radius:8px;padding:28px;text-align:center;background:var(--bg);margin:16px 0}
+.form{max-width:440px;margin:20px auto}.form button{margin-top:14px;width:100%}
+
+/* Ultra Pro Max Dashboard Layout */
+.dashShell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.dashNav{position:sticky;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.navItem{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid transparent;min-height:40px;padding:9px 12px;border-radius:8px;font-weight:500}
+.navItem.active{background:var(--accent-soft);color:var(--accent);border-color:var(--line);font-weight:600}
+.navMeta{padding:10px 12px;border-top:1px solid var(--line);margin-top:6px;font-size:12px;color:var(--mute)}
+.dashTab{display:none}.dashTab.on{display:block}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
+.toolbar .grow{flex:1;min-width:200px}
+
+.uploadBox{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;background:var(--surface-2);margin:14px 0;transition:border-color .15s ease,background .15s ease}
+.uploadBox.drag{border-color:var(--accent);background:var(--accent-soft)}
 .uploadBox input{max-width:100%;border:0;background:transparent}
-.progress{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
-.adminList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
-.adminPhoto{border:1px solid var(--line);background:var(--surface);border-radius:7px;overflow:hidden}
-.adminPhoto img{width:100%;height:145px;object-fit:cover;display:block}.adminPhoto .meta{padding:9px}.adminPhoto small{display:block;color:var(--mute);overflow-wrap:anywhere;margin-bottom:7px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 17px;border-radius:6px;display:none;z-index:40;max-width:90%;text-align:center}.toast.show{display:block}
-.modal{position:fixed;inset:0;background:#090d0ee6;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
-.modalCard{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:460px;width:100%;text-align:center}
-.modal img.full{max-width:95vw;max-height:80vh;object-fit:contain}
+.queueList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.queueItem{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.queueItem img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+
+.adminList{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.adminPhoto{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.adminPhoto.selected{outline:2px solid var(--accent);border-color:var(--accent)}
+.adminPhoto img{width:100%;height:160px;object-fit:cover;display:block;cursor:pointer}
+.adminPhoto .meta{padding:10px}
+.adminPhoto strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adminPhoto small{display:block;color:var(--mute);font-size:11px;margin:3px 0 8px}
+.checkPill{position:absolute;top:8px;left:8px;background:rgba(18,24,22,.78);color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;cursor:pointer;user-select:none}
+
+.albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.albumCard{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.albumCard .bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden}.albumCard .bar i{display:block;height:100%;background:var(--accent)}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;display:none;z-index:50;max-width:92%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.modal{position:fixed;inset:0;background:#090d0ee6;z-index:40;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
+.modalCard{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:480px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.modal img.full{max-width:95vw;max-height:82vh;object-fit:contain;border-radius:8px}
 .modal .closeAbs{position:absolute;top:20px;right:20px}
 video,canvas.preview{width:100%;max-height:300px;border-radius:8px;background:#000;object-fit:cover}
-.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
-.foot{border-top:1px solid var(--line);margin-top:45px;padding-top:16px;color:var(--mute);font-size:13px}
-@media(max-width:600px){main{padding:18px 15px 45px}.grid{columns:2 140px}.sectionHead{align-items:start}.top .row{width:100%}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--mute)}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.foot{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--mute);font-size:13px}
+
+@media(max-width:860px){
+  .dashShell{grid-template-columns:1fr}
+  .dashNav{position:static;flex-direction:row;overflow-x:auto}
+  .navItem{white-space:nowrap;width:auto}
+  .navMeta{display:none}
+}
+@media(max-width:600px){
+  main{padding:18px 15px 52px}
+  .grid{columns:2 140px}
+  .sectionHead{align-items:start}
+  .top .row{width:100%}
+}
 </style>
 </head>
 <body>
@@ -57,10 +131,11 @@ video,canvas.preview{width:100%;max-height:300px;border-radius:8px;background:#0
     </div>
   </header>
 
+  <!-- GUEST GALLERY -->
   <section id="guestScreen" class="screen on">
     <h1>GOVERNMENT<span>HPS</span>DASARWADI</h1>
     <p class="muted">PROGRAM PHOTOGRAPHY · 20 DECEMBER 2026</p>
-    <p class="intro">Scan the QR code to open on your phone, then capture a selfie to reveal and download photos matching your face.</p>
+    <p class="intro">Scan the QR code on your phone, then capture a selfie to reveal and download photos matching your face.</p>
     <div class="stats">
       <div class="stat"><strong id="photoCount">0</strong><small>Photos in gallery</small></div>
       <div class="stat"><strong id="matchedCount">0</strong><small>Matched for you</small></div>
@@ -76,16 +151,18 @@ video,canvas.preview{width:100%;max-height:300px;border-radius:8px;background:#0
     <div id="guestGrid" class="grid"><div class="empty">Connecting to the photo gallery…</div></div>
   </section>
 
+  <!-- ULTRA PRO MAX PHOTOGRAPHER DASHBOARD -->
   <section id="adminScreen" class="screen">
     <div class="sectionHead">
       <div>
-        <h2>Photographer dashboard</h2>
-        <p class="muted">Upload and manage this event’s photographs (stored directly in Firestore — 100% Free Plan).</p>
+        <h2>Photographer Studio</h2>
+        <p class="muted">Ultra Pro Max workspace · Firestore Free Plan (auto-compressed photos)</p>
         <p class="muted" id="deviceApprovalStatus">Sign in with your photographer account.</p>
       </div>
       <div class="row">
+        <span class="badge ok" id="studioAuthBadge" style="display:none">Verified</span>
         <button class="ghost" id="signOutBtn" type="button" style="display:none">Sign out</button>
-        <button class="ghost" id="closeAdminBtn" type="button">Close admin</button>
+        <button class="ghost" id="closeAdminBtn" type="button">Back to gallery</button>
       </div>
     </div>
 
@@ -99,41 +176,144 @@ video,canvas.preview{width:100%;max-height:300px;border-radius:8px;background:#0
     </div>
 
     <div id="adminWorkspace" style="display:none">
-      <div class="stats">
-        <div class="stat"><strong id="adminCount">0</strong><small>Total uploaded</small></div>
-        <div class="stat"><strong id="adminUser">Admin</strong><small>Signed in as</small></div>
-      </div>
-      <div class="panel">
-        <h2>Upload photographs</h2>
-        <p class="muted">Choose JPG, PNG or WebP images. Compressed in your browser and saved to Firestore.</p>
-        <label for="eventTitle">Event / album name</label>
-        <input id="eventTitle" value="GHPS Dasaravadi – School Event" maxlength="100">
-        <div class="uploadBox">
-          <p><strong>Select photographs</strong></p>
-          <p class="muted">You can select multiple image files at once.</p>
-          <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <div class="dashShell">
+        <aside class="dashNav" aria-label="Dashboard sections">
+          <button class="navItem active" data-tab="overviewTab" type="button">Overview</button>
+          <button class="navItem" data-tab="uploadTab" type="button">Upload Studio</button>
+          <button class="navItem" data-tab="libraryTab" type="button">Media Library <span class="badge" id="navCount">0</span></button>
+          <button class="navItem" data-tab="albumsTab" type="button">Albums &amp; Quota</button>
+          <div class="navMeta">
+            <div><strong>Account</strong></div>
+            <div id="adminUser">Admin</div>
+            <div style="margin-top:6px"><strong>Event ID</strong></div>
+            <div>ghps-dasaravadi-event-2026</div>
+          </div>
+        </aside>
+
+        <div>
+          <!-- OVERVIEW -->
+          <div id="overviewTab" class="dashTab on">
+            <div class="stats">
+              <div class="stat">
+                <strong id="adminCount">0</strong>
+                <small>Total photos (cap <span id="capLabel">100</span>)</small>
+                <div class="meter"><i id="countMeter"></i></div>
+              </div>
+              <div class="stat">
+                <strong id="storageUsedLabel">0 MB</strong>
+                <small>Est. Firestore size (1 GB free)</small>
+                <div class="meter"><i id="sizeMeter"></i></div>
+              </div>
+              <div class="stat">
+                <strong id="albumCountLabel">0</strong>
+                <small>Active albums</small>
+              </div>
+              <div class="stat">
+                <strong id="avgSizeLabel">0 KB</strong>
+                <small>Avg. compressed photo</small>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="toolbar">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p class="muted" style="margin:4px 0 0;font-size:14px">Jump straight into uploading, sharing the QR code, or exporting an event manifest.</p>
+                </div>
+                <div class="row">
+                  <button type="button" id="jumpUploadBtn">Upload Photos</button>
+                  <button class="ghost" type="button" id="dashQrBtn">Show Event QR</button>
+                  <button class="ghost" type="button" id="exportJsonBtn">Export Manifest (JSON)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPLOAD STUDIO -->
+          <div id="uploadTab" class="dashTab">
+            <div class="panel">
+              <h3>Upload Studio</h3>
+              <p class="muted">Drag &amp; drop or choose JPG, PNG, or WebP images. Images are resized and compressed before saving to Firestore.</p>
+              <div class="row">
+                <div style="flex:2;min-width:220px">
+                  <label for="eventTitle">Event / album name</label>
+                  <input id="eventTitle" value="GHPS Dasaravadi – School Event" maxlength="100">
+                </div>
+                <div style="flex:1;min-width:160px">
+                  <label for="compressQuality">Compression preset</label>
+                  <select id="compressQuality">
+                    <option value="1200|0.72" selected>Balanced (1200px · 72%)</option>
+                    <option value="1600|0.82">High Detail (1600px · 82%)</option>
+                    <option value="960|0.62">Ultra Compact (960px · 62%)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="uploadBox" id="dropZone">
+                <p><strong>Drag &amp; drop photographs here</strong></p>
+                <p class="muted">or pick multiple files below</p>
+                <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              </div>
+
+              <div id="queuePreview" class="queueList"></div>
+
+              <div class="row" style="margin-top:14px">
+                <button id="uploadBtn" type="button" disabled>Upload selected photos</button>
+                <button class="ghost" id="clearQueueBtn" type="button" style="display:none">Clear selection</button>
+                <span class="muted" id="uploadStatus">No files selected</span>
+              </div>
+              <div class="progress"><i id="uploadProgress"></i></div>
+            </div>
+          </div>
+
+          <!-- MEDIA LIBRARY -->
+          <div id="libraryTab" class="dashTab">
+            <div class="panel">
+              <div class="toolbar">
+                <input class="grow" id="searchPhotos" type="search" placeholder="Search by filename or album…">
+                <select id="albumFilter" style="max-width:220px">
+                  <option value="">All albums</option>
+                </select>
+                <select id="sortPhotos" style="max-width:170px">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="largest">Largest first</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </div>
+
+              <div class="row" style="margin-bottom:10px">
+                <button class="ghost sm" id="selectAllBtn" type="button">Select visible</button>
+                <button class="ghost sm" id="clearSelectBtn" type="button">Deselect</button>
+                <button class="danger sm" id="bulkDeleteBtn" type="button" disabled>Delete selected (<span id="selCount">0</span>)</button>
+              </div>
+
+              <div id="adminGrid" class="adminList"><div class="empty">Loading photos…</div></div>
+            </div>
+          </div>
+
+          <!-- ALBUMS & QUOTA -->
+          <div id="albumsTab" class="dashTab">
+            <div class="panel">
+              <h3>Albums Breakdown</h3>
+              <p class="muted" style="margin:4px 0 14px;font-size:14px">Click any album name to filter the Media Library.</p>
+              <div id="albumBreakdown" class="albumGrid"></div>
+            </div>
+          </div>
         </div>
-        <div class="row">
-          <button id="uploadBtn" type="button" disabled>Upload selected photos</button>
-          <span class="muted" id="uploadStatus">No files selected</span>
-        </div>
-        <div class="progress"><i id="uploadProgress"></i></div>
       </div>
-      <div class="sectionHead"><h2>Manage uploaded photos</h2><span class="muted">Newest first</span></div>
-      <div id="adminGrid" class="adminList"><div class="empty">Loading photos…</div></div>
     </div>
   </section>
 
   <p class="foot">Photographed by GHPS Dasaravadi · Powered by Firebase Firestore (Free Plan).</p>
 </main>
 
-<!-- Photo viewer -->
+<!-- Modals -->
 <div class="modal" id="viewer">
   <button class="closeAbs" id="closeViewer" type="button">Close</button>
   <img class="full" id="viewerImg" alt="Event photograph">
 </div>
 
-<!-- QR modal -->
 <div class="modal" id="qrModal">
   <div class="modalCard">
     <h3>Scan to open gallery</h3>
@@ -143,7 +323,6 @@ video,canvas.preview{width:100%;max-height:300px;border-radius:8px;background:#0
   </div>
 </div>
 
-<!-- Selfie match modal -->
 <div class="modal" id="selfieModal">
   <div class="modalCard">
     <h3>Capture selfie to match</h3>
@@ -183,17 +362,16 @@ const EVENT_ID = "ghps-dasaravadi-event-2026";
 const APPROVED_ADMIN_UID = "CHlky3ZALmep7RaSfqHggQBM45B3";
 const PHOTOS_COLLECTION = "events/" + EVENT_ID + "/photos";
 const MAX_PHOTOS = 100;
+const FREE_QUOTA_BYTES = 1024 * 1024 * 1024;
 const FACE_MATCH_THRESHOLD = 0.58;
 const MODEL_URL = "https://justadudewhohacks.github.io/face-api.js/models";
 
 const $ = id => document.getElementById(id);
 let auth = null, db = null, currentUser = null;
 let guestUnsubscribe = null, photosCache = [];
-let firebaseReady = false;
-let modelsLoaded = false;
-let selfieDescriptor = null;
-let matchedPhotoIds = new Set();
-let cameraStream = null;
+let selectedIds = new Set();
+let firebaseReady = false, modelsLoaded = false;
+let selfieDescriptor = null, matchedPhotoIds = new Set(), cameraStream = null;
 
 function isApprovedAdmin() {
   return !!(currentUser && APPROVED_ADMIN_UID && currentUser.uid === APPROVED_ADMIN_UID);
@@ -209,13 +387,20 @@ function showScreen(id) {
   ["guestScreen", "adminScreen"].forEach(x => $(x).classList.toggle("on", x === id));
   window.scrollTo(0, 0);
 }
+function formatBytes(bytes) {
+  if (!bytes) return "0 KB";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
 
+// Theme
 $("themeBtn").addEventListener("click", () => {
   const dark = document.documentElement.getAttribute("data-theme") !== "dark";
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   $("themeBtn").textContent = dark ? "Light mode" : "Dark mode";
 });
 
+// Secret 6-tap admin trigger
 let schoolTapCount = 0, schoolTapTimer = null;
 function handleSchoolTap() {
   schoolTapCount++;
@@ -232,30 +417,39 @@ $("schoolName").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSchoolTap(); }
 });
 
-// QR modal
-$("qrBtn").addEventListener("click", () => {
+// Dashboard tabs
+document.querySelectorAll(".navItem[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".navItem").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".dashTab").forEach(t => t.classList.toggle("on", t.id === tab));
+  });
+});
+$("jumpUploadBtn").addEventListener("click", () => {
+  document.querySelector('.navItem[data-tab="uploadTab"]').click();
+});
+
+// QR Modal
+function openQrModal() {
   const url = window.location.href;
   $("qrUrlText").textContent = url;
   $("qrBox").innerHTML = "";
-  if (window.QRCode) {
-    new QRCode($("qrBox"), { text: url, width: 200, height: 200 });
-  }
+  if (window.QRCode) new QRCode($("qrBox"), { text: url, width: 200, height: 200 });
   $("qrModal").classList.add("show");
-});
+}
+$("qrBtn").addEventListener("click", openQrModal);
+$("dashQrBtn").addEventListener("click", openQrModal);
 $("closeQrBtn").addEventListener("click", () => $("qrModal").classList.remove("show"));
 $("qrModal").addEventListener("click", e => { if (e.target === $("qrModal")) $("qrModal").classList.remove("show"); });
 
-// Viewer modal
+// Viewer
 $("closeViewer").addEventListener("click", () => $("viewer").classList.remove("show"));
 $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").classList.remove("show"); });
 
-// Camera & face matching
+// Face AI & Selfie Matching
 async function ensureFaceModels() {
   if (modelsLoaded) return true;
-  if (!window.faceapi) {
-    toast("Face library still loading. Try again.");
-    return false;
-  }
+  if (!window.faceapi) { toast("Face library still loading."); return false; }
   $("faceModelStatus").textContent = "Face AI: loading…";
   try {
     await Promise.all([
@@ -265,6 +459,7 @@ async function ensureFaceModels() {
     ]);
     modelsLoaded = true;
     $("faceModelStatus").textContent = "Face AI: ready";
+    $("faceModelStatus").classList.add("ok");
     return true;
   } catch (err) {
     console.error(err);
@@ -273,123 +468,67 @@ async function ensureFaceModels() {
     return false;
   }
 }
-
 function stopCamera() {
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(t => t.stop());
-    cameraStream = null;
+  if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+}
+async function startCamera() {
+  stopCamera();
+  $("selfieCanvas").style.display = "none";
+  $("selfieVideo").style.display = "block";
+  $("captureSelfieBtn").style.display = "inline-block";
+  $("captureSelfieBtn").disabled = false;
+  $("retakeSelfieBtn").style.display = "none";
+  $("matchProgressText").textContent = "Starting camera…";
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    $("selfieVideo").srcObject = cameraStream;
+    $("matchProgressText").textContent = "Center your face and tap Take selfie & match.";
+  } catch (err) {
+    $("matchProgressText").textContent = "Camera permission denied or unavailable.";
   }
 }
-
-$("selfieBtn").addEventListener("click", async () => {
-  $("selfieCanvas").style.display = "none";
-  $("selfieVideo").style.display = "block";
-  $("captureSelfieBtn").style.display = "inline-block";
-  $("captureSelfieBtn").disabled = false;
-  $("retakeSelfieBtn").style.display = "none";
-  $("matchProgressText").textContent = "Starting camera…";
-  $("selfieModal").classList.add("show");
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
-    $("selfieVideo").srcObject = cameraStream;
-    $("matchProgressText").textContent = "Center your face and tap Take selfie & match.";
-  } catch (err) {
-    console.error(err);
-    $("matchProgressText").textContent = "Camera permission denied or unavailable.";
-  }
-});
-
-$("closeSelfieBtn").addEventListener("click", () => {
-  stopCamera();
-  $("selfieModal").classList.remove("show");
-});
-
-$("retakeSelfieBtn").addEventListener("click", async () => {
-  $("selfieCanvas").style.display = "none";
-  $("selfieVideo").style.display = "block";
-  $("captureSelfieBtn").style.display = "inline-block";
-  $("captureSelfieBtn").disabled = false;
-  $("retakeSelfieBtn").style.display = "none";
-  $("matchProgressText").textContent = "Starting camera…";
-  try {
-    stopCamera();
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
-    $("selfieVideo").srcObject = cameraStream;
-    $("matchProgressText").textContent = "Center your face and tap Take selfie & match.";
-  } catch (err) {
-    console.error(err);
-    $("matchProgressText").textContent = "Camera permission denied or unavailable.";
-  }
-});
+$("selfieBtn").addEventListener("click", () => { $("selfieModal").classList.add("show"); startCamera(); });
+$("retakeSelfieBtn").addEventListener("click", startCamera);
+$("closeSelfieBtn").addEventListener("click", () => { stopCamera(); $("selfieModal").classList.remove("show"); });
 
 $("captureSelfieBtn").addEventListener("click", async () => {
   const ready = await ensureFaceModels();
   if (!ready) return;
-
-  const video = $("selfieVideo");
-  const canvas = $("selfieCanvas");
-  canvas.width = video.videoWidth || 640;
-  canvas.height = video.videoHeight || 480;
+  const video = $("selfieVideo"), canvas = $("selfieCanvas");
+  canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
   canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-
   stopCamera();
-  video.style.display = "none";
-  canvas.style.display = "block";
+  video.style.display = "none"; canvas.style.display = "block";
   $("captureSelfieBtn").disabled = true;
   $("matchProgressText").textContent = "Detecting face in selfie…";
-
-  const detection = await faceapi
-    .detectSingleFace(canvas)
-    .withFaceLandmarks()
-    .withFaceDescriptor();
-
+  const detection = await faceapi.detectSingleFace(canvas).withFaceLandmarks().withFaceDescriptor();
   if (!detection) {
     $("captureSelfieBtn").style.display = "none";
     $("retakeSelfieBtn").style.display = "inline-block";
     $("matchProgressText").textContent = "No clear face found. Tap Retake and try better lighting.";
     return;
   }
-
   selfieDescriptor = detection.descriptor;
   matchedPhotoIds = new Set();
-
   for (let i = 0; i < photosCache.length; i++) {
     const p = photosCache[i];
     $("matchProgressText").textContent = `Checking photo ${i + 1} of ${photosCache.length}…`;
     try {
       const img = await loadImage(p.url);
-      const faces = await faceapi
-        .detectAllFaces(img)
-        .withFaceLandmarks()
-        .withFaceDescriptors();
-
-      const matched = faces.some(f =>
-        faceapi.euclideanDistance(selfieDescriptor, f.descriptor) <= FACE_MATCH_THRESHOLD
-      );
-      if (matched) matchedPhotoIds.add(p.id);
-    } catch (e) {
-      console.warn("Face scan skipped for", p.id, e);
-    }
+      const faces = await faceapi.detectAllFaces(img).withFaceLandmarks().withFaceDescriptors();
+      if (faces.some(f => faceapi.euclideanDistance(selfieDescriptor, f.descriptor) <= FACE_MATCH_THRESHOLD)) {
+        matchedPhotoIds.add(p.id);
+      }
+    } catch (e) {}
   }
-
-  $("matchedCount").textContent = matchedPhotoIds.size;
   $("clearMatchBtn").style.display = "inline-block";
-  $("captureSelfieBtn").disabled = false;
   $("selfieModal").classList.remove("show");
   renderGuestGrid();
   toast(`Matched ${matchedPhotoIds.size} photo(s).`);
 });
 
 $("clearMatchBtn").addEventListener("click", () => {
-  selfieDescriptor = null;
-  matchedPhotoIds = new Set();
-  $("matchedCount").textContent = "0";
+  selfieDescriptor = null; matchedPhotoIds = new Set();
   $("clearMatchBtn").style.display = "none";
   renderGuestGrid();
   toast("Selfie match cleared. Photos hidden again.");
@@ -397,103 +536,64 @@ $("clearMatchBtn").addEventListener("click", () => {
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img); img.onerror = reject; img.src = src;
   });
 }
-
 function downloadPhoto(photo) {
   const a = document.createElement("a");
   a.href = photo.url;
   a.download = (photo.name || "event-photo").replace(/\.[^.]+$/, "") + ".jpg";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
 function renderGuestGrid() {
   const grid = $("guestGrid");
   grid.innerHTML = "";
   $("photoCount").textContent = photosCache.length;
-
   if (!photosCache.length) {
     $("matchedCount").textContent = "0";
     $("galleryHint").textContent = "No photos yet";
     grid.innerHTML = '<div class="empty">No photographs have been uploaded yet.</div>';
     return;
   }
-
   if (!selfieDescriptor) {
     $("matchedCount").textContent = "0";
     $("galleryHint").textContent = "Hidden until selfie match";
-    grid.innerHTML =
-      '<div class="empty">Photos are hidden until you match your selfie. Tap <strong>Selfie Match</strong> above to reveal and download your photos.</div>';
+    grid.innerHTML = '<div class="empty">Photos are hidden until you match your selfie. Tap <strong>Selfie Match</strong> above to reveal and download your photos.</div>';
     return;
   }
-
   const matches = photosCache.filter(p => p.url && matchedPhotoIds.has(p.id));
   $("matchedCount").textContent = matches.length;
   $("galleryHint").textContent = `${matches.length} matched photo(s)`;
-
   if (!matches.length) {
-    grid.innerHTML =
-      '<div class="empty">No matching photos found for your selfie. Tap <strong>Selfie Match</strong> to try again in better lighting.</div>';
+    grid.innerHTML = '<div class="empty">No matching photos found for your selfie. Tap <strong>Selfie Match</strong> to try again.</div>';
     return;
   }
-
   matches.forEach(p => {
-    const tile = document.createElement("div");
-    tile.className = "tile";
-
-    const btn = document.createElement("button");
-    btn.className = "tileBtn";
-    btn.type = "button";
-    const img = document.createElement("img");
-    img.src = p.url;
-    img.alt = p.name || "Event photograph";
-    img.loading = "lazy";
+    const tile = document.createElement("div"); tile.className = "tile";
+    const btn = document.createElement("button"); btn.className = "tileBtn"; btn.type = "button";
+    const img = document.createElement("img"); img.src = p.url; img.alt = p.name || "Event photograph"; img.loading = "lazy";
     btn.appendChild(img);
-    btn.addEventListener("click", () => {
-      $("viewerImg").src = p.url;
-      $("viewer").classList.add("show");
-    });
-
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    const cap = document.createElement("span");
-    cap.className = "caption";
-    cap.textContent = p.album || "GHPS Dasaravadi";
-
-    const dl = document.createElement("button");
-    dl.type = "button";
-    dl.className = "dlBtn ok";
-    dl.textContent = "Download";
+    btn.addEventListener("click", () => { $("viewerImg").src = p.url; $("viewer").classList.add("show"); });
+    const meta = document.createElement("div"); meta.className = "meta";
+    const cap = document.createElement("span"); cap.className = "caption"; cap.textContent = p.album || "GHPS Dasaravadi";
+    const dl = document.createElement("button"); dl.type = "button"; dl.className = "ok sm"; dl.textContent = "Download";
     dl.addEventListener("click", () => downloadPhoto(p));
-
-    meta.append(cap, dl);
-    tile.append(btn, meta);
-    grid.appendChild(tile);
+    meta.append(cap, dl); tile.append(btn, meta); grid.appendChild(tile);
   });
 }
 
-// Firebase setup
+// Firebase
 function initFirebase() {
   try {
     firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    db = firebase.firestore();
+    auth = firebase.auth(); db = firebase.firestore();
     firebaseReady = true;
     $("liveStatus").textContent = "Live";
     startGuestGallery();
-    auth.onAuthStateChanged(user => {
-      currentUser = user;
-      refreshAdminAuthUI();
-    });
+    auth.onAuthStateChanged(user => { currentUser = user; refreshAdminAuthUI(); });
   } catch (err) {
-    console.error(err);
     $("liveStatus").textContent = "Error";
     toast("Firebase initialization failed.");
   }
@@ -505,6 +605,7 @@ function refreshAdminAuthUI() {
     $("loginPanel").style.display = "none";
     $("adminWorkspace").style.display = "block";
     $("signOutBtn").style.display = "inline-block";
+    $("studioAuthBadge").style.display = "inline-flex";
     $("adminUser").textContent = currentUser.email || "Photographer";
     $("deviceApprovalStatus").textContent = "Signed in as approved photographer.";
     $("uploadBtn").disabled = !$("photoFiles").files.length;
@@ -512,24 +613,19 @@ function refreshAdminAuthUI() {
     $("adminWorkspace").style.display = "none";
     $("loginPanel").style.display = "block";
     $("signOutBtn").style.display = currentUser ? "inline-block" : "none";
+    $("studioAuthBadge").style.display = "none";
     $("uploadBtn").disabled = true;
     $("deviceApprovalStatus").textContent = currentUser
-      ? ("Signed in as " + (currentUser.email || currentUser.uid) + ", but this account is not approved.")
+      ? ("Signed in as " + (currentUser.email || currentUser.uid) + ", but not approved.")
       : "Sign in with your photographer email and password.";
   }
 }
 
 $("signInBtn").addEventListener("click", async () => {
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
+  const email = $("adminEmail").value.trim(), password = $("adminPassword").value;
   if (!email || !password) return toast("Enter both email and password.");
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-    $("adminPassword").value = "";
-    toast("Signed in.");
-  } catch (err) {
-    toast("Sign-in failed: " + (err.code || err.message));
-  }
+  try { await auth.signInWithEmailAndPassword(email, password); $("adminPassword").value = ""; toast("Signed in."); }
+  catch (err) { toast("Sign-in failed: " + (err.code || err.message)); }
 });
 $("signOutBtn").addEventListener("click", async () => { await auth.signOut(); toast("Signed out."); });
 $("closeAdminBtn").addEventListener("click", () => showScreen("guestScreen"));
@@ -539,44 +635,172 @@ function startGuestGallery() {
   guestUnsubscribe = db.collection(PHOTOS_COLLECTION).orderBy("createdAt", "desc").onSnapshot(snapshot => {
     photosCache = [];
     snapshot.forEach(doc => photosCache.push({ id: doc.id, ...doc.data() }));
-    $("adminCount").textContent = photosCache.length;
+    updateDashboardMetrics();
     renderGuestGrid();
+    renderAlbumFilters();
     renderAdminGrid();
+    renderAlbumBreakdown();
   }, err => {
-    console.error(err);
     $("liveStatus").textContent = "Unavailable";
     $("guestGrid").innerHTML = '<div class="empty">Gallery could not load.</div>';
   });
 }
 
+function updateDashboardMetrics() {
+  const count = photosCache.length;
+  const totalBytes = photosCache.reduce((sum, p) => sum + (Number(p.size) || 0), 0);
+  const albums = new Set(photosCache.map(p => p.album || "GHPS Dasaravadi"));
+  $("adminCount").textContent = count;
+  $("navCount").textContent = count;
+  $("capLabel").textContent = MAX_PHOTOS;
+  $("countMeter").style.width = Math.min(100, (count / MAX_PHOTOS) * 100) + "%";
+  $("storageUsedLabel").textContent = formatBytes(totalBytes);
+  $("sizeMeter").style.width = Math.min(100, (totalBytes / FREE_QUOTA_BYTES) * 100) + "%";
+  $("albumCountLabel").textContent = albums.size;
+  $("avgSizeLabel").textContent = count ? formatBytes(totalBytes / count) : "0 KB";
+}
+
+function renderAlbumFilters() {
+  const sel = $("albumFilter");
+  const prev = sel.value;
+  const albums = [...new Set(photosCache.map(p => p.album || "GHPS Dasaravadi"))];
+  sel.innerHTML = '<option value="">All albums</option>' + albums.map(a => `<option value="${a.replace(/"/g,'&quot;')}">${a}</option>`).join("");
+  if (albums.includes(prev)) sel.value = prev;
+}
+
+function getFilteredPhotos() {
+  const q = ($("searchPhotos").value || "").trim().toLowerCase();
+  const album = $("albumFilter").value;
+  const sort = $("sortPhotos").value;
+  let list = photosCache.filter(p => {
+    const matchAlbum = !album || (p.album || "GHPS Dasaravadi") === album;
+    const matchSearch = !q || (p.name || "").toLowerCase().includes(q) || (p.album || "").toLowerCase().includes(q);
+    return matchAlbum && matchSearch;
+  });
+  if (sort === "oldest") list = [...list].reverse();
+  else if (sort === "largest") list = [...list].sort((a,b) => (b.size||0) - (a.size||0));
+  else if (sort === "name") list = [...list].sort((a,b) => (a.name||"").localeCompare(b.name||""));
+  return list;
+}
+
 function renderAdminGrid() {
   const grid = $("adminGrid");
   if (!grid) return;
+  const list = getFilteredPhotos();
   grid.innerHTML = "";
-  if (!photosCache.length) {
-    grid.innerHTML = '<div class="empty">No uploads yet.</div>';
-    return;
-  }
-  photosCache.forEach(photo => {
+  $("selCount").textContent = selectedIds.size;
+  $("bulkDeleteBtn").disabled = selectedIds.size === 0;
+  if (!list.length) { grid.innerHTML = '<div class="empty">No matching photos.</div>'; return; }
+  list.forEach(photo => {
     const card = document.createElement("div");
-    card.className = "adminPhoto";
-    const img = document.createElement("img");
-    img.src = photo.url; img.alt = photo.name || "Event photograph"; img.loading = "lazy";
+    card.className = "adminPhoto" + (selectedIds.has(photo.id) ? " selected" : "");
+    const pill = document.createElement("span");
+    pill.className = "checkPill";
+    pill.textContent = selectedIds.has(photo.id) ? "Selected" : "Select";
+    pill.addEventListener("click", e => {
+      e.stopPropagation();
+      if (selectedIds.has(photo.id)) selectedIds.delete(photo.id); else selectedIds.add(photo.id);
+      renderAdminGrid();
+    });
+    const img = document.createElement("img"); img.src = photo.url; img.alt = photo.name || "Photo"; img.loading = "lazy";
     img.addEventListener("click", () => { $("viewerImg").src = photo.url; $("viewer").classList.add("show"); });
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    const name = document.createElement("small");
-    name.textContent = photo.name || "Photograph";
-    const del = document.createElement("button");
-    del.className = "danger"; del.type = "button"; del.textContent = "Delete photo";
+    const meta = document.createElement("div"); meta.className = "meta";
+    const title = document.createElement("strong"); title.textContent = photo.name || "Photograph";
+    const info = document.createElement("small"); info.textContent = `${photo.album || "GHPS Dasaravadi"} · ${formatBytes(photo.size)}`;
+    const del = document.createElement("button"); del.className = "danger sm"; del.type = "button"; del.textContent = "Delete";
     del.addEventListener("click", () => deletePhoto(photo));
-    meta.append(name, del);
-    card.append(img, meta);
+    meta.append(title, info, del);
+    card.append(pill, img, meta);
     grid.appendChild(card);
   });
 }
 
-function compressImageToDataUrl(file, maxWidth = 1200, quality = 0.7) {
+function renderAlbumBreakdown() {
+  const box = $("albumBreakdown");
+  if (!box) return;
+  const map = new Map();
+  photosCache.forEach(p => {
+    const key = p.album || "GHPS Dasaravadi";
+    const cur = map.get(key) || { count: 0, bytes: 0 };
+    cur.count++; cur.bytes += Number(p.size) || 0;
+    map.set(key, cur);
+  });
+  if (!map.size) { box.innerHTML = '<div class="empty">No albums yet.</div>'; return; }
+  box.innerHTML = "";
+  map.forEach((v, k) => {
+    const card = document.createElement("div"); card.className = "albumCard";
+    const pct = Math.min(100, (v.count / Math.max(1, photosCache.length)) * 100);
+    card.innerHTML = `<strong>${k}</strong><span class="muted" style="font-size:13px">${v.count} photo(s) · ${formatBytes(v.bytes)}</span><div class="bar"><i style="width:${pct}%"></i></div>`;
+    const btn = document.createElement("button"); btn.className = "ghost sm"; btn.type = "button"; btn.textContent = "Open in Library";
+    btn.addEventListener("click", () => {
+      $("albumFilter").value = k;
+      document.querySelector('.navItem[data-tab="libraryTab"]').click();
+      renderAdminGrid();
+    });
+    card.appendChild(btn); box.appendChild(card);
+  });
+}
+
+["searchPhotos","albumFilter","sortPhotos"].forEach(id => $(id).addEventListener("input", renderAdminGrid));
+$("selectAllBtn").addEventListener("click", () => { getFilteredPhotos().forEach(p => selectedIds.add(p.id)); renderAdminGrid(); });
+$("clearSelectBtn").addEventListener("click", () => { selectedIds.clear(); renderAdminGrid(); });
+$("bulkDeleteBtn").addEventListener("click", async () => {
+  if (!isApprovedAdmin() || !selectedIds.size) return;
+  if (!confirm(`Delete ${selectedIds.size} selected photograph(s) permanently?`)) return;
+  const ids = [...selectedIds];
+  for (const id of ids) {
+    try { await db.collection(PHOTOS_COLLECTION).doc(id).delete(); selectedIds.delete(id); } catch (e) {}
+  }
+  renderAdminGrid();
+  toast(`Deleted ${ids.length} photo(s).`);
+});
+
+$("exportJsonBtn").addEventListener("click", () => {
+  const manifest = photosCache.map(({ id, name, album, size, contentType, uploadedBy }) => ({ id, name, album, size, contentType, uploadedBy }));
+  const blob = new Blob([JSON.stringify({ eventId: EVENT_ID, exportedAt: new Date().toISOString(), photos: manifest }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = `${EVENT_ID}-manifest.json`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// Upload Queue & Compression
+function renderQueuePreview(files) {
+  const q = $("queuePreview"); q.innerHTML = "";
+  $("clearQueueBtn").style.display = files.length ? "inline-block" : "none";
+  files.slice(0, 12).forEach(file => {
+    const item = document.createElement("div"); item.className = "queueItem";
+    const img = document.createElement("img"); img.src = URL.createObjectURL(file);
+    item.append(img, document.createTextNode(`${file.name} (${formatBytes(file.size)})`));
+    q.appendChild(item);
+  });
+  if (files.length > 12) {
+    const more = document.createElement("div"); more.className = "queueItem muted"; more.textContent = `+${files.length - 12} more file(s)`;
+    q.appendChild(more);
+  }
+}
+
+$("photoFiles").addEventListener("change", () => {
+  const files = [...$("photoFiles").files];
+  $("uploadBtn").disabled = !files.length || !isApprovedAdmin();
+  $("uploadStatus").textContent = files.length ? `${files.length} file(s) selected` : "No files selected";
+  renderQueuePreview(files);
+});
+$("clearQueueBtn").addEventListener("click", () => {
+  $("photoFiles").value = ""; $("queuePreview").innerHTML = "";
+  $("clearQueueBtn").style.display = "none"; $("uploadBtn").disabled = true;
+  $("uploadStatus").textContent = "No files selected";
+});
+
+const dropZone = $("dropZone");
+["dragenter","dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove("drag"); }));
+dropZone.addEventListener("drop", e => {
+  if (!e.dataTransfer.files.length) return;
+  $("photoFiles").files = e.dataTransfer.files;
+  $("photoFiles").dispatchEvent(new Event("change"));
+});
+
+function compressImageToDataUrl(file, maxWidth, quality) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("read-error"));
@@ -586,8 +810,7 @@ function compressImageToDataUrl(file, maxWidth = 1200, quality = 0.7) {
       img.onload = () => {
         let w = img.width, h = img.height;
         if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-        const canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
+        const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
         let q = quality, dataUrl = canvas.toDataURL("image/jpeg", q);
         while (dataUrl.length > 900000 && q > 0.35) { q -= 0.1; dataUrl = canvas.toDataURL("image/jpeg", q); }
@@ -600,16 +823,11 @@ function compressImageToDataUrl(file, maxWidth = 1200, quality = 0.7) {
   });
 }
 
-$("photoFiles").addEventListener("change", () => {
-  const files = [...$("photoFiles").files];
-  $("uploadBtn").disabled = !files.length || !isApprovedAdmin();
-  $("uploadStatus").textContent = files.length ? files.length + " file(s) selected" : "No files selected";
-});
-
 $("uploadBtn").addEventListener("click", async () => {
   const files = [...$("photoFiles").files];
   if (!isApprovedAdmin() || !files.length) return toast("Sign in with the approved photographer account.");
-  if (photosCache.length + files.length > MAX_PHOTOS) return toast("Gallery limit reached (" + MAX_PHOTOS + " max).");
+  if (photosCache.length + files.length > MAX_PHOTOS) return toast(`Gallery limit reached (${MAX_PHOTOS} max).`);
+  const [maxW, qual] = $("compressQuality").value.split("|").map(Number);
   const album = $("eventTitle").value.trim() || "GHPS Dasaravadi";
   $("uploadBtn").disabled = true;
   let done = 0, failed = 0, lastErr = "";
@@ -619,7 +837,7 @@ $("uploadBtn").addEventListener("click", async () => {
     $("uploadStatus").textContent = `Compressing & saving ${i + 1} of ${files.length}…`;
     $("uploadProgress").style.width = Math.round(((i + 0.5) / files.length) * 100) + "%";
     try {
-      const dataUrl = await compressImageToDataUrl(file);
+      const dataUrl = await compressImageToDataUrl(file, maxW, qual);
       await db.collection(PHOTOS_COLLECTION).add({
         name: file.name, album, url: dataUrl, contentType: "image/jpeg",
         size: dataUrl.length, createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -627,12 +845,9 @@ $("uploadBtn").addEventListener("click", async () => {
       });
       done++;
       $("uploadProgress").style.width = Math.round(((i + 1) / files.length) * 100) + "%";
-    } catch (err) {
-      lastErr = (err && (err.code || err.message)) || "upload-error";
-      failed++;
-    }
+    } catch (err) { lastErr = (err && (err.code || err.message)) || "upload-error"; failed++; }
   }
-  $("photoFiles").value = "";
+  $("photoFiles").value = ""; $("queuePreview").innerHTML = ""; $("clearQueueBtn").style.display = "none";
   $("uploadProgress").style.width = "0%";
   $("uploadStatus").textContent = failed ? `Done with errors (${lastErr})` : "Upload complete";
   toast(`${done} photo(s) uploaded${failed ? `; ${failed} failed (${lastErr}).` : "."}`);
@@ -643,10 +858,9 @@ async function deletePhoto(photo) {
   if (!confirm("Delete this photograph permanently?")) return;
   try {
     await db.collection(PHOTOS_COLLECTION).doc(photo.id).delete();
+    selectedIds.delete(photo.id);
     toast("Photo deleted.");
-  } catch (err) {
-    toast("Delete failed: " + ((err && err.code) || "check rules"));
-  }
+  } catch (err) { toast("Delete failed: " + ((err && err.code) || "check rules")); }
 }
 
 initFirebase();
